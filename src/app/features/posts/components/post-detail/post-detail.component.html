@@ -1,0 +1,34 @@
+<div class="post-detail" *ngIf="post">
+  <p-card header="{{ post.title }}" styleClass="post-detail__card">
+    <div class="post-detail__row">
+      <span class="post-detail__label">Body:</span>
+      <p class="post-detail__body">{{ post.body }}</p>
+    </div>
+
+    <div class="post-detail__row">
+      <span class="post-detail__label">Views:</span>
+      <span>{{ post.views }}</span>
+    </div>
+
+    <div class="post-detail__row">
+      <span class="post-detail__label">User ID:</span>
+      <span>{{ post.userId }}</span>
+    </div>
+
+    <div class="post-detail__row">
+      <span class="post-detail__label">Tags:</span>
+      <div class="post-detail__tags">
+        <p-tag *ngFor="let tag of post.tags" [value]="tag"></p-tag>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Назад к списку"
+        icon="pi pi-arrow-left"
+        severity="secondary"
+        routerLink="/posts">
+      </p-button>
+    </ng-template>
+  </p-card>
+</div>

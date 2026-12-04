@@ -1,0 +1,52 @@
+<div class="posts-page">
+  <h2 class="posts-page__title">Посты</h2>
+
+  <p-contextMenu #cm [model]="menuItems" (onShow)="onMenuShow()"></p-contextMenu>
+
+  <p-table
+    [value]="postService.posts()"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="pageSize"
+    [totalRecords]="postService.total()"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    [loading]="postService.loading()"
+    (onLazyLoad)="onLazyLoad($event)"
+    (onRowDblClick)="onRowDblClick($event)"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    dataKey="id"
+    [contextMenu]="cm"
+    styleClass="posts-page__table">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Title</th>
+        <th>Tags</th>
+        <th>Views</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-post>
+      <tr (contextmenu)="onContextMenu($event, post)">
+        <td>{{ post.title }}</td>
+        <td>{{ post.tags?.join(', ') }}</td>
+        <td>{{ post.views }}</td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="loadingbody">
+      <tr *ngFor="let i of [1,2,3,4,5]">
+        <td><p-skeleton width="20rem" /></td>
+        <td><p-skeleton width="10rem" /></td>
+        <td><p-skeleton width="5rem" /></td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <app-post-edit-dialog
+    [visible]="editVisible"
+    [post]="selectedPost"
+    (closed)="editVisible = false"
+    (saved)="onEditSaved()">
+  </app-post-edit-dialog>
+</div>
