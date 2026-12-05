@@ -1,0 +1,29 @@
+<p-dialog
+  header="Редактировать пост"
+  [modal]="true"
+  [(visible)]="visible"
+  [style]="{ width: '30rem' }"
+  (onHide)="closed.emit()">
+
+  <div class="edit-dialog__form" *ngIf="post">
+    <div class="edit-dialog__field">
+      <label for="edit-title">Title</label>
+      <input id="edit-title" pInputText [(ngModel)]="form.title" />
+    </div>
+
+    <div class="edit-dialog__field">
+      <label for="edit-tags">Tags (через запятую)</label>
+      <input id="edit-tags" pInputText [(ngModel)]="form.tags" />
+    </div>
+
+    <div class="edit-dialog__field">
+      <label for="edit-views">Views</label>
+      <p-inputNumber inputId="edit-views" [(ngModel)]="form.views"></p-inputNumber>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Отмена" severity="secondary" (onClick)="visible = false"></p-button>
+    <p-button label="Сохранить" icon="pi pi-check" (onClick)="save()"></p-button>
+  </ng-template>
+</p-dialog>

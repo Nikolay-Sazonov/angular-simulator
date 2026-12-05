@@ -1,0 +1,18 @@
+.posts-page {
+  padding: 1.5rem;
+}
+
+.posts-page__title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.posts-page__table {
+  display: block;
+}
+
+.posts-page__table ::ng-deep .p-datatable-tbody > tr:hover {
+  background: var(--surface-hover, #f5f5f5);
+  cursor: pointer;
+}

@@ -1,0 +1,46 @@
+<div class="post-create">
+  <h2 class="post-create__title">Создать пост</h2>
+
+  <div class="post-create__form">
+    <div class="post-create__field">
+      <label for="title">Title</label>
+      <input id="title" pInputText [(ngModel)]="form.title" placeholder="Заголовок" />
+    </div>
+
+    <div class="post-create__field">
+      <label for="body">Body</label>
+      <textarea
+        id="body"
+        pInputTextarea
+        [(ngModel)]="form.body"
+        rows="5"
+        placeholder="Текст поста">
+      </textarea>
+    </div>
+
+    <div class="post-create__field">
+      <label for="tags">Tags (через запятую)</label>
+      <input id="tags" pInputText [(ngModel)]="form.tags" placeholder="angular, typescript" />
+    </div>
+
+    <div class="post-create__field">
+      <label for="views">Views</label>
+      <p-inputNumber inputId="views" [(ngModel)]="form.views"></p-inputNumber>
+    </div>
+
+    <div class="post-create__field">
+      <label for="userId">User ID</label>
+      <p-inputNumber inputId="userId" [(ngModel)]="form.userId"></p-inputNumber>
+    </div>
+
+    <div class="post-create__actions">
+      <p-button label="Создать" icon="pi pi-check" (onClick)="submit()"></p-button>
+      <p-button
+        label="Отмена"
+        icon="pi pi-times"
+        severity="secondary"
+        routerLink="/posts">
+      </p-button>
+    </div>
+  </div>
+</div>
