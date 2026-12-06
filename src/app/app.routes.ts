@@ -1,11 +1,23 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    loadComponent: () => import('./auth/login/login.component').then(m => m.LoginComponent)
+  },
+
+  {
+    path: '',
+    canActivate: [authGuard],
+    children: [
+      {
     path: 'posts',
-    loadChildren: () => import('./features/posts/post.routes').then(m => m.POSTS_ROUUTES)
+    loadChildren: () => import('./features/posts/post.routes').then(m => m.POSTS_ROUTES)
   },
   { path: '', redirectTo: 'posts', pathMatch: 'full' }
+    ]
+  }
   // {
   //   path: '',
   //   loadComponent: () => import('../home-page/home-page.component').then((m) => m.HomePageComponent)

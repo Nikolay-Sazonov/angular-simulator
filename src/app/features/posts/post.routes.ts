@@ -1,7 +1,7 @@
 import { Routes } from "@angular/router";
 import { PostResolver } from "./resolvers/post.resolver";
 
-export const POSTS_ROUUTES: Routes = [
+export const POSTS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./components/posts/posts.component').then(m => m.PostsComponent)

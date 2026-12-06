@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
@@ -6,13 +6,18 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import Aura from '@primeng/themes/aura'
 import { loadingInterceptor } from './loading.interceptor';
 import { errorInterceptor } from './error.interceptor';
+import { authInterceptor } from './auth/auth.interceptor';
+import { AuthService } from './auth/auth.service';
+import { catchError, of } from 'rxjs';
+import { MessageService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideZoneChangeDetection(),
-    provideHttpClient(withInterceptors([loadingInterceptor, errorInterceptor])),
+    provideHttpClient(withInterceptors([loadingInterceptor, errorInterceptor, authInterceptor])),
+    MessageService,
     providePrimeNG({
       theme: {
         preset: Aura,
@@ -20,6 +25,18 @@ export const appConfig: ApplicationConfig = {
           darkModeSelector: '.p-dark', 
         }
       }
+    }),
+    provideAppInitializer(() => {
+      const authService = inject(AuthService);
+      if (authService.getAccessToken()) {
+        return authService.getMe().pipe(
+          catchError(() => {
+            authService.logout(); 
+            return of (null);
+          })
+        );
+      }
+      return of(null);
     })
   ],
 };

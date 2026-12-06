@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { LocalStorageService } from '../app/servis/local-storage.service';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { MainLink } from '../app/interfaces/MainLink';
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 import { ThemeService } from '../app/servis/theme.service';
 import { AsyncPipe } from '@angular/common';
 import {SelectButtonModule}from 'primeng/selectbutton';
@@ -12,10 +12,13 @@ import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura';
 import Lara from '@primeuix/themes/lara';
 import Nora from '@primeuix/themes/nora';
+import { ButtonModule } from 'primeng/button';
+import { AuthService } from '../app/auth/auth.service';
 
 @Component({
   selector: 'app-header',
-  imports: [NgClass,ToggleSwitchModule, SelectButtonModule, FormsModule, RouterLink, RouterLinkActive, AsyncPipe],
+  standalone: true,
+  imports: [NgClass,ToggleSwitchModule, SelectButtonModule, FormsModule, ButtonModule, RouterLink, RouterLinkActive, AsyncPipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -23,6 +26,8 @@ export class HeaderComponent {
   
   LocalStorageService: LocalStorageService = inject(LocalStorageService);
   themeService: ThemeService = inject(ThemeService);
+  authService: AuthService = inject(AuthService);
+  router: Router = inject(Router);
   
   valueTimeDate!: string;
   timeUpdate!: any;
@@ -115,6 +120,9 @@ export class HeaderComponent {
     usePreset(preset);
     this.LocalStorageService.set('app-theme', themeName);
   }
-  
 
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
 }
