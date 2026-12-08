@@ -28,6 +28,20 @@
       </ul>
     </nav>
     <button id="header__button" class="header-button cursor">Консультация</button>
+     @if (authService.currentUser$ | async; as user) {
+      <div class="auth-info flex" style="align-items: center; gap: 10px;">
+        <span class="fs-16" style="color: var(--prime-color);">
+          {{ user.firstName }} {{ user.lastName }}
+        </span>
+        <p-button 
+          icon="pi pi-sign-out" 
+          severity="danger" 
+          [text]="true" 
+          (onClick)="logout()" 
+          pTooltip="Выйти">
+        </p-button>
+      </div>
+    }
     <div class="timer flex">
       @if (changingValue) {
         <div class="value-time flex fs-18" style="margin-right: 10px;">{{valueTimeDate}}</div>
