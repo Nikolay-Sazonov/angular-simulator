@@ -1,25 +1,24 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable, switchMap, tap } from 'rxjs';
 import { IAuth, ILoginPayload, ILoginResponse } from './auth';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-   readonly http = inject(HttpClient);
+  readonly http = inject(HttpClient);
   private readonly apiUrl = 'https://dummyjson.com/auth'
   
   private currentUserSubject = new BehaviorSubject<IAuth | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
 
-  login(payload: ILoginPayload): Observable<ILoginResponse> {
+  login(payload: ILoginPayload): Observable<IAuth> {
     return this.http.post<ILoginResponse>(`${this.apiUrl}/login` , payload).pipe(
       tap((response) => {
         this.setTokens(response.accessToken, response.refreshToken);
-        const {accessToken, refreshToken, ...user } = response;
-        this.currentUserSubject.next(user);
-      })
+      }),
+      switchMap(() => this.getMe())
     );
   }
 
