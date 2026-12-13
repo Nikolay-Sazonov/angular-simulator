@@ -16,8 +16,8 @@
     [tableStyle]="{ 'min-width': '50rem' }"
     dataKey="id"
     [contextMenu]="cm"
-    styleClass="posts-page__table">
-
+    styleClass="posts-page__table"
+  >
     <ng-template pTemplate="header">
       <tr>
         <th>Title</th>
@@ -35,11 +35,13 @@
     </ng-template>
 
     <ng-template pTemplate="loadingbody">
-      <tr *ngFor="let i of [1,2,3,4,5]">
-        <td><p-skeleton width="20rem" /></td>
-        <td><p-skeleton width="10rem" /></td>
-        <td><p-skeleton width="5rem" /></td>
-      </tr>
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <tr>
+          <td><p-skeleton width="20rem" /></td>
+          <td><p-skeleton width="10rem" /></td>
+          <td><p-skeleton width="5rem" /></td>
+        </tr>
+      }
     </ng-template>
   </p-table>
 
@@ -47,6 +49,7 @@
     [visible]="editVisible"
     [post]="selectedPost"
     (closed)="editVisible = false"
-    (saved)="onEditSaved()">
+    (saved)="onEditSaved()"
+  >
   </app-post-edit-dialog>
 </div>

@@ -1,6 +1,6 @@
 export enum MessageType {
-  Success = 'Success',
-  Info = 'Info',
-  Warn = 'Warn',
-  Error = 'Error'
+  SUCCEESS = 'Success',
+  INFO = 'Info',
+  WARN = 'Warn',
+  ERROR = 'Error',
 }

@@ -9,16 +9,14 @@ import { IPost } from '../interfaces/post';
 })
 export class PostApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'https://dummyjson.com/posts'
-  
-  getPosts (limit: number, skip: number): Observable<IPostResponse> {
-    const params = new HttpParams()
-    .set('limit', limit)
-    .set('skip', skip);
-    return this.http.get<IPostResponse>(this.baseUrl, {params});
+  private readonly baseUrl = 'https://dummyjson.com/posts';
+
+  getPosts(limit: number, skip: number): Observable<IPostResponse> {
+    const params = new HttpParams().set('limit', limit).set('skip', skip);
+    return this.http.get<IPostResponse>(this.baseUrl, { params });
   }
 
-  getPost(id: number):  Observable<IPost> {
+  getPost(id: number): Observable<IPost> {
     return this.http.get<IPost>(`${this.baseUrl}/${id}`);
   }
 

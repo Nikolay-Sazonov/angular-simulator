@@ -5,12 +5,12 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class LoaderService {
-  private isLoader = new BehaviorSubject<boolean> (false);
+  private isLoader = new BehaviorSubject<boolean>(false);
   loader$: Observable<boolean> = this.isLoader.asObservable();
 
   showLoader() {
     this.isLoader.next(true);
-  };
+  }
 
   hideLoader() {
     this.isLoader.next(false);

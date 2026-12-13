@@ -5,7 +5,6 @@ import { PhoneFormatPipe } from '../phone-format.pipe';
 import { BoldHoverDirective } from '../bold-hover.directive';
 import { AnimatedGradientDirective } from '../animated-gradient.directive';
 
-
 @Component({
   selector: 'app-user-card',
   imports: [UpperCasePipe, PhoneFormatPipe, BoldHoverDirective, AnimatedGradientDirective],
@@ -13,10 +12,10 @@ import { AnimatedGradientDirective } from '../animated-gradient.directive';
   styleUrl: './user-card.component.scss',
 })
 export class UserCardComponent {
-  @Input({required: true}) user!: User;
+  @Input({ required: true }) user!: User;
   @Output() delete = new EventEmitter<number>();
 
-  onDelete():void {
+  onDelete(): void {
     this.delete.emit(this.user.id);
   }
 }

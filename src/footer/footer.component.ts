@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { IconDefinition, faTelegram, faVk, faPinterest, faSkype } from '@fortawesome/free-brands-svg-icons';
+import {
+  IconDefinition,
+  faTelegram,
+  faVk,
+  faPinterest,
+  faSkype,
+} from '@fortawesome/free-brands-svg-icons';
 
 @Component({
   selector: 'app-footer',

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LoaderService } from '../app/servis/loader.service';
 import { AsyncPipe } from '@angular/common';
 
@@ -9,6 +9,6 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './loader.component.scss',
 })
 export class LoaderComponent {
- constructor (public loaderService: LoaderService){}
-
+  loaderService = inject(LoaderService);
+  constructor() {}
 }

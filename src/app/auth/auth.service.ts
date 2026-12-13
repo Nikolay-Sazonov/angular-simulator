@@ -8,24 +8,24 @@ import { IAuth, ILoginPayload, ILoginResponse } from './auth';
 })
 export class AuthService {
   readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dummyjson.com/auth'
-  
+  private readonly apiUrl = 'https://dummyjson.com/auth';
+
   private currentUserSubject = new BehaviorSubject<IAuth | null>(null);
-  public currentUser$ = this.currentUserSubject.asObservable();
+  currentUser$ = this.currentUserSubject.asObservable();
 
   login(payload: ILoginPayload): Observable<IAuth> {
-    return this.http.post<ILoginResponse>(`${this.apiUrl}/login` , payload).pipe(
+    return this.http.post<ILoginResponse>(`${this.apiUrl}/login`, payload).pipe(
       tap((response) => {
         this.setTokens(response.accessToken, response.refreshToken);
       }),
-      switchMap(() => this.getMe())
+      switchMap(() => this.getMe()),
     );
   }
 
   getMe(): Observable<IAuth> {
-    return this.http.get<IAuth>(`${this.apiUrl}/me`).pipe(
-      tap((user) => this.currentUserSubject.next(user))
-    );
+    return this.http
+      .get<IAuth>(`${this.apiUrl}/me`)
+      .pipe(tap((user) => this.currentUserSubject.next(user)));
   }
 
   logout(): void {
@@ -34,8 +34,8 @@ export class AuthService {
     this.currentUserSubject.next(null);
   }
 
-  getAccessToken():string | null {
-     return localStorage.getItem('accessToken');
+  getAccessToken(): string | null {
+    return localStorage.getItem('accessToken');
   }
 
   getRefreshToken(): string | null {
@@ -46,8 +46,8 @@ export class AuthService {
     localStorage.setItem('accessToken', access);
     localStorage.setItem('refreshToken', refresh);
   }
-  
-  isAuthenticated(): boolean{
+
+  isAuthenticated(): boolean {
     return !!this.getAccessToken();
   }
 }

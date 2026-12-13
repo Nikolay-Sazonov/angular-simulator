@@ -2,12 +2,12 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
-import { Password, PasswordModule } from 'primeng/password'
+import { PasswordModule } from 'primeng/password';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { catchError, tap, throwError } from 'rxjs';
-
+import { ILoginPayload } from '../auth';
 
 @Component({
   selector: 'app-login',
@@ -18,25 +18,32 @@ import { catchError, tap, throwError } from 'rxjs';
 export class LoginComponent {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
-  private router =inject(Router);
+  private router = inject(Router);
   private messageService = inject(MessageService);
 
   loginForm = this.fb.group({
     username: ['emilys', Validators.required],
-    password: ['emilyspass', Validators.required]
+    password: ['emilyspass', Validators.required],
   });
 
   onSubmit(): void {
-    if(this.loginForm.invalid) return;
-    this.authService.login(this.loginForm.getRawValue() as any).pipe(
-      tap(() =>{
-        this.messageService.add({ severity: 'success', summary: 'Успех', detail: 'Вы вошли'});
-        this.router.navigate(['/posts']);
-      }),
-      catchError(err => {
-        this.messageService.add({severity: 'error', summary: 'Ошибка', detail: 'Неверный логин или пароль'});
-        return throwError(() => err);
-      })
-    ).subscribe();
+    if (this.loginForm.invalid) return;
+    this.authService
+      .login(this.loginForm.getRawValue() as ILoginPayload)
+      .pipe(
+        tap(() => {
+          this.messageService.add({ severity: 'success', summary: 'Успех', detail: 'Вы вошли' });
+          this.router.navigate(['/posts']);
+        }),
+        catchError((err) => {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Ошибка',
+            detail: 'Неверный логин или пароль',
+          });
+          return throwError(() => err);
+        }),
+      )
+      .subscribe();
   }
 }

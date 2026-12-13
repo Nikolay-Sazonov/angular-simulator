@@ -7,6 +7,4 @@ import { CardModule } from 'primeng/card';
   templateUrl: './card-deep-exampledeep.component.html',
   styleUrl: './card-deep-exampledeep.component.scss',
 })
-export class CardDeepExampledeepComponent {
-
-}
+export class CardDeepExampledeepComponent {}
