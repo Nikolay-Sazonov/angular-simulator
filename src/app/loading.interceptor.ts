@@ -1,7 +1,16 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
 import { catchError, tap, throwError } from 'rxjs';
+import { APP_CONFIG } from './tokens/app-config.token';
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
+  
+  const config = inject(APP_CONFIG);
+
+  if(!config.enableLogs) {
+    return next(req);
+  }
+  
   const started = Date.now();
   console.warn(`➡️ [HTTP] ${req.method} ${req.url}`);
 

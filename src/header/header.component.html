@@ -5,20 +5,22 @@
         <img src="/images/icon/company-icon.svg" alt="иконка компании" />
       </div>
       <div class="name-company fs-16">
-        <span>{{ companyName }}</span>
+        <span>{{ appConfig.companyName }}</span>
       </div>
     </div>
-    <div>
-      <p-selectButton
-        [options]="themeOptions"
-        [(ngModel)]="selectedTheme"
-        optionLabel="label"
-        optionValue="value"
-        (onChange)="onThemeChange($event.value)"
-        [allowEmpty]="false"
-      >
-      </p-selectButton>
-    </div>
+    @if (appConfig.enableTheming) {
+      <div>
+        <p-selectButton
+          [options]="themeOptions"
+          [(ngModel)]="selectedTheme"
+          optionLabel="label"
+          optionValue="value"
+          (onChange)="onThemeChange($event.value)"
+          [allowEmpty]="false"
+        >
+        </p-selectButton>
+      </div>
+    }
     <nav class="header-menu flex fs-18">
       <ul class="menu-list c-p flex">
         @for (directions of mainLink; track directions.link) {
@@ -36,9 +38,16 @@
     <button id="header__button" class="header-button cursor">Консультация</button>
     @if (authService.currentUser$ | async; as user) {
       <div class="auth-info flex" style="align-items: center; gap: 10px">
-        <span class="fs-16" style="color: var(--prime-color)">
-          {{ user.firstName }} {{ user.lastName }}
-        </span>
+        <div class="user-last-login flex" style="flex-direction: column; line-height: 1.2">
+          <span class="fs-16" style="color: var(--prime-color)">
+            {{ user.firstName }} {{ user.lastName }}
+          </span>
+          @if (lastLogin) {
+            <span class="fs-14" style="color: var(--prime-color); opacity: 0.7">
+              Последний вход: {{ lastLogin | date: dateFormat }}
+            </span>
+          } 
+        </div>
         <p-button
           icon="pi pi-sign-out"
           severity="danger"
@@ -51,7 +60,7 @@
     }
     <div class="timer flex">
       @if (changingValue) {
-        <div class="value-time flex fs-18" style="margin-right: 10px">{{ valueTimeDate }}</div>
+        <div class="value-time flex fs-18" style="margin-right: 10px">{{ valueTimeDate | date: dateFormat }}</div>
       } @else {
         <div class="clicker flex fs-18">
           <button [disabled]="numberClicks === 0" (click)="subtraction()" class="subtraction">
@@ -75,12 +84,14 @@
       style="background-color: rgb(113, 52, 171)"
     />
     <p class="fs-16">Тут ваш написанный текст: "{{ writtenText }}"</p>
-    <div class="flex" style="justify-content: space-between; width: 120px">
-      <p-toggleswitch
-        [ngModel]="(themeService.theme$ | async) === 'dark'"
-        (ngModelChange)="onThemeToggle($event)"
-      ></p-toggleswitch>
-      <span>Cмена темы</span>
-    </div>
+    @if (appConfig.enableTheming) {
+      <div class="flex" style="justify-content: space-between; width: 120px">
+        <p-toggleswitch
+          [ngModel]="(themeService.theme$ | async) === 'dark'"
+          (ngModelChange)="onThemeToggle($event)"
+        ></p-toggleswitch>
+        <span>Cмена темы</span>
+      </div>
+    }
   </div>
 </header>
