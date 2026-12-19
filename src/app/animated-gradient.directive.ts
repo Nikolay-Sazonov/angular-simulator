@@ -1,28 +1,37 @@
-import { Directive, ElementRef, HostListener, Input, OnDestroy, Renderer2 } from '@angular/core';
-import { GreadientConfig } from './interfaces/greadient-config';
-import { faL } from '@fortawesome/free-solid-svg-icons';
+import {
+  Directive,
+  ElementRef,
+  HostListener,
+  inject,
+  Input,
+  OnDestroy,
+  Renderer2,
+} from '@angular/core';
+import { IGreadientConfig } from './interfaces/greadient-config';
 
 @Directive({
   selector: '[appAnimatedGradient]',
 })
 export class AnimatedGradientDirective implements OnDestroy {
-  
-  constructor(private el: ElementRef, private renderer: Renderer2) { }
-  
-  private config: GreadientConfig = {
-    delay : 1000,
+  el = inject(ElementRef);
+  renderer = inject(Renderer2);
+
+  constructor() {}
+
+  private config: IGreadientConfig = {
+    delay: 1000,
     colors: ['#ff0000', '#00ff00', '#0000ff'],
-    thickness: '2px'
-  }
+    thickness: '2px',
+  };
 
   @Input()
-  set GradientConfiguration(val: GreadientConfig | undefined) {
+  set GradientConfiguration(val: IGreadientConfig | undefined) {
     if (val) {
-      this.config = {...this.config, ...val};
+      this.config = { ...this.config, ...val };
     }
   }
 
-  private timeoutId: any = null;
+  private timeoutId: number | null = null;
   private isGradientActive = false;
 
   @HostListener('mouseenter') onMouseEnter() {
@@ -31,7 +40,7 @@ export class AnimatedGradientDirective implements OnDestroy {
     }, this.config.delay);
   }
 
-  @HostListener('mouseleave')onMouseLeave() {
+  @HostListener('mouseleave') onMouseLeave() {
     if (this.timeoutId) {
       clearTimeout(this.timeoutId);
       this.timeoutId = null;
@@ -43,7 +52,11 @@ export class AnimatedGradientDirective implements OnDestroy {
 
   private applyGradient() {
     const gradient = `linear-gradient(90deg, ${this.config.colors?.join(', ')})`;
-    this.renderer.setStyle(this.el.nativeElement, 'border', `${this.config.thickness} solid transparent`);
+    this.renderer.setStyle(
+      this.el.nativeElement,
+      'border',
+      `${this.config.thickness} solid transparent`,
+    );
     this.renderer.setStyle(this.el.nativeElement, 'background-image', gradient);
     this.renderer.setStyle(this.el.nativeElement, 'background-origin', 'border-box');
     this.renderer.setStyle(this.el.nativeElement, 'background-size', '200% 200%'); // Для анимации
@@ -57,13 +70,13 @@ export class AnimatedGradientDirective implements OnDestroy {
     this.renderer.removeStyle(this.el.nativeElement, 'background-origin');
     this.renderer.removeStyle(this.el.nativeElement, 'background-size');
     this.renderer.removeStyle(this.el.nativeElement, 'animation');
-    
+
     this.isGradientActive = false;
   }
 
   ngOnDestroy() {
-  if (this.timeoutId) {
-    clearTimeout(this.timeoutId);
+    if (this.timeoutId) {
+      clearTimeout(this.timeoutId);
+    }
   }
-}
 }

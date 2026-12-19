@@ -1,4 +1,4 @@
-export interface ImpressionCard {
+export interface IMpressionCard {
   id: number;
   image: string;
   titel: string;

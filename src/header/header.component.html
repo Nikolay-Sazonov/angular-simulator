@@ -1,65 +1,86 @@
 <header class="header flex container">
   <div class="header-wrapper flex">
-    <div class="company-wrapper ">
+    <div class="company-wrapper">
       <div class="img-company">
-        <img src="/images/icon/company-icon.svg" alt="иконка компании" >
+        <img src="/images/icon/company-icon.svg" alt="иконка компании" />
       </div>
       <div class="name-company fs-16">
-        <span >{{companyName}}</span>
+        <span>{{ companyName }}</span>
       </div>
     </div>
     <div>
-      <p-selectButton 
-      [options]="themeOptions"
-      [(ngModel)]="selectedTheme"
-      optionLabel="label"
-      optionValue="value"
-      (onChange)="onThemeChange($event.value)"
-      [allowEmpty]="false">
+      <p-selectButton
+        [options]="themeOptions"
+        [(ngModel)]="selectedTheme"
+        optionLabel="label"
+        optionValue="value"
+        (onChange)="onThemeChange($event.value)"
+        [allowEmpty]="false"
+      >
       </p-selectButton>
     </div>
     <nav class="header-menu flex fs-18">
       <ul class="menu-list c-p flex">
         @for (directions of mainLink; track directions.link) {
           <li>
-            <a [routerLink]="directions.link" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">{{directions.name}}</a>
+            <a
+              [routerLink]="directions.link"
+              routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{ exact: true }"
+              >{{ directions.name }}</a
+            >
           </li>
         }
       </ul>
     </nav>
     <button id="header__button" class="header-button cursor">Консультация</button>
-     @if (authService.currentUser$ | async; as user) {
-      <div class="auth-info flex" style="align-items: center; gap: 10px;">
-        <span class="fs-16" style="color: var(--prime-color);">
+    @if (authService.currentUser$ | async; as user) {
+      <div class="auth-info flex" style="align-items: center; gap: 10px">
+        <span class="fs-16" style="color: var(--prime-color)">
           {{ user.firstName }} {{ user.lastName }}
         </span>
-        <p-button 
-          icon="pi pi-sign-out" 
-          severity="danger" 
-          [text]="true" 
-          (onClick)="logout()" 
-          pTooltip="Выйти">
+        <p-button
+          icon="pi pi-sign-out"
+          severity="danger"
+          [text]="true"
+          (onClick)="logout()"
+          pTooltip="Выйти"
+        >
         </p-button>
       </div>
     }
     <div class="timer flex">
       @if (changingValue) {
-        <div class="value-time flex fs-18" style="margin-right: 10px;">{{valueTimeDate}}</div>
+        <div class="value-time flex fs-18" style="margin-right: 10px">{{ valueTimeDate }}</div>
       } @else {
-          <div class="clicker flex fs-18" >
-            <button [disabled]="numberClicks === 0" (click)="subtraction()" class="subtraction">-</button>
-            <span >{{numberClicks}}</span>
-            <button (click)="addition()" class="addition">+</button>
-          </div>
-        }
-      <button (click)="switchingTasks()" [ngClass]="changingValue ? 'show-clicker' : 'show-date' ">{{changingValue ? 'покажи кликер' : 'покажи дату'}}</button>
+        <div class="clicker flex fs-18">
+          <button [disabled]="numberClicks === 0" (click)="subtraction()" class="subtraction">
+            -
+          </button>
+          <span>{{ numberClicks }}</span>
+          <button (click)="addition()" class="addition">+</button>
+        </div>
+      }
+      <button (click)="switchingTasks()" [ngClass]="changingValue ? 'show-clicker' : 'show-date'">
+        {{ changingValue ? 'покажи кликер' : 'покажи дату' }}
+      </button>
     </div>
   </div>
   <div class="liveText">
-    <input type="text" id="live-input" [(ngModel)]="writtenText" class="fs-18" style="background-color: rgb(113, 52, 171);">
-    <p class="fs-16">Тут ваш написанный текст: "{{writtenText}}"</p>
-    <div class="flex" style="justify-content: space-between; width: 120px;">
-      <p-toggleswitch [ngModel]="(themeService.theme$ | async) === 'dark'" (ngModelChange)="onThemeToggle($event)"></p-toggleswitch>
+    <input
+      type="text"
+      id="live-input"
+      [(ngModel)]="writtenText"
+      class="fs-18"
+      style="background-color: rgb(113, 52, 171)"
+    />
+    <p class="fs-16">Тут ваш написанный текст: "{{ writtenText }}"</p>
+    <div class="flex" style="justify-content: space-between; width: 120px">
+      <p-toggleswitch
+        [ngModel]="(themeService.theme$ | async) === 'dark'"
+        (ngModelChange)="onThemeToggle($event)"
+      ></p-toggleswitch>
       <span>Cмена темы</span>
     </div>
   </div>
+</header>

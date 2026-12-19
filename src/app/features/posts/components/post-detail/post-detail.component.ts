@@ -12,7 +12,6 @@ import { IPost } from '../../interfaces/post';
   templateUrl: './post-detail.component.html',
   styleUrl: './post-detail.component.scss',
 })
-
 export class PostDetailComponent {
   private readonly route = inject(ActivatedRoute);
   readonly post: IPost = this.route.snapshot.data['post'];

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
-import { TableLazyLoadEvent, TableModule } from 'primeng/table';
-import { SkeletonModule} from 'primeng/skeleton';
+import { Component, inject } from '@angular/core';
+import { TableLazyLoadEvent, TableModule, TableRowSelectEvent } from 'primeng/table';
+import { SkeletonModule } from 'primeng/skeleton';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { PostEditDialogComponent } from '../post-edit-dialog/post-edit-dialog.component';
 import { PostService } from '../../service/post.service';
@@ -9,14 +9,13 @@ import { MenuItem } from 'primeng/api';
 import { Router } from '@angular/router';
 import { IPost } from '../../interfaces/post';
 
-
 @Component({
   selector: 'app-posts',
   imports: [CommonModule, TableModule, SkeletonModule, ContextMenuModule, PostEditDialogComponent],
   templateUrl: './posts.component.html',
   styleUrl: './posts.component.scss',
 })
-export class PostsComponent implements OnInit {
+export class PostsComponent {
   readonly postService = inject(PostService);
   private readonly router = inject(Router);
 
@@ -26,10 +25,6 @@ export class PostsComponent implements OnInit {
   selectedPost: IPost | null = null;
   menuItems: MenuItem[] = [];
 
-  ngOnInit(): void {
-    
-  }
-
   onLazyLoad(event: TableLazyLoadEvent): void {
     const rows = event.rows ?? 10;
     const first = event.first ?? 0;
@@ -38,8 +33,8 @@ export class PostsComponent implements OnInit {
     this.postService.loadPage(this.currentPage, rows);
   }
 
-  onRowDblClick(event: any): void {
-    const post = event.data as IPost; 
+  onRowDblClick(event: TableRowSelectEvent): void {
+    const post = event.data as IPost;
     if (post) {
       this.router.navigate(['/posts', post.id]);
     }
@@ -48,9 +43,19 @@ export class PostsComponent implements OnInit {
   onContextMenu(event: MouseEvent, post: IPost): void {
     this.selectedPost = post;
     this.menuItems = [
-      { label: 'View', icon: 'pi pi-eye', command: () => this.router.navigate(['/posts', post.id])},
-      { label: 'Edit', icon: 'pi pi-pencil', command: () => { this.editVisible = true; }},
-      { label: 'Delete', icon: 'pi pi-trash', command: () => this.onDelete(post.id) }
+      {
+        label: 'View',
+        icon: 'pi pi-eye',
+        command: () => this.router.navigate(['/posts', post.id]),
+      },
+      {
+        label: 'Edit',
+        icon: 'pi pi-pencil',
+        command: () => {
+          this.editVisible = true;
+        },
+      },
+      { label: 'Delete', icon: 'pi pi-trash', command: () => this.onDelete(post.id) },
     ];
     event.preventDefault();
   }
@@ -68,4 +73,3 @@ export class PostsComponent implements OnInit {
     this.postService.loadPage(this.currentPage, this.pageSize);
   }
 }
-

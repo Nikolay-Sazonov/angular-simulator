@@ -1,17 +1,17 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { User } from '../interfaces/User';
+import { IUser } from '../interfaces/User';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserApiService {
+  private http = inject(HttpClient);
 
+  constructor() {}
 
-  constructor(private http: HttpClient) {}
-
-  getUser(): Observable<User[]> {
-    return this.http.get<User[]>('https://jsonplaceholder.typicode.com/users')
+  getUser(): Observable<IUser[]> {
+    return this.http.get<IUser[]>('https://jsonplaceholder.typicode.com/users');
   }
 }

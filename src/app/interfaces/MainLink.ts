@@ -1,4 +1,4 @@
-export interface MainLink {
-  name:string;
-  link: string
+export interface IMainLink {
+  name: string;
+  link: string;
 }

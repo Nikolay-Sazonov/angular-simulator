@@ -1,6 +1,6 @@
-export interface HikeCard {
+export interface IHikeCard {
   id: number;
   image: string;
-  name:string;
+  name: string;
   description: string;
 }

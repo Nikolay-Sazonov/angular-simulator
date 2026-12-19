@@ -1,6 +1,6 @@
-import { MessageType } from "../../enums/MessagesType";
+import { MessageType } from '../../enums/MessagesType';
 
-export interface Message {
+export interface IMessage {
   id: number;
   text: string;
   type: MessageType;

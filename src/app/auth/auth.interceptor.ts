@@ -11,41 +11,43 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = authService.getAccessToken();
 
   let authReq = req;
-  if(token) {
+  if (token) {
     authReq = req.clone({
-      setHeaders: {Authorization: `Bearer ${token}`}
+      setHeaders: { Authorization: `Bearer ${token}` },
     });
   }
 
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
-      if(error.status === 401 && !req.url.includes('/login')&& !req.url.includes('/refresh')) {
+      if (error.status === 401 && !req.url.includes('/login') && !req.url.includes('/refresh')) {
         const refreshToken = authService.getRefreshToken();
-        
-        if (refreshToken){
-          return authService.http.post<ILoginResponse>('https://dummyjson.com/auth/refresh', {
-            refreshToken: refreshToken,
-            expiresInMins: 30
-          }).pipe(
-            switchMap((res) => {
-              authService.setTokens(res.accessToken, res.refreshToken);
-              const retryReq = req.clone({
-                setHeaders: {Authorization: 'Bearer ${res.accessToken}'}
-              });
-              return next(retryReq);
-            }),
-            catchError((refrereshError) => {
-              authService.logout();
-              router.navigate(['/login']);
-              return throwError(() => refrereshError);
+
+        if (refreshToken) {
+          return authService.http
+            .post<ILoginResponse>('https://dummyjson.com/auth/refresh', {
+              refreshToken: refreshToken,
+              expiresInMins: 30,
             })
-          );
-        }else{
+            .pipe(
+              switchMap((res) => {
+                authService.setTokens(res.accessToken, res.refreshToken);
+                const retryReq = req.clone({
+                  setHeaders: { Authorization: 'Bearer ${res.accessToken}' },
+                });
+                return next(retryReq);
+              }),
+              catchError((refrereshError) => {
+                authService.logout();
+                router.navigate(['/login']);
+                return throwError(() => refrereshError);
+              }),
+            );
+        } else {
           authService.logout();
           router.navigate(['/login']);
         }
       }
       return throwError(() => error);
-    })
+    }),
   );
 };

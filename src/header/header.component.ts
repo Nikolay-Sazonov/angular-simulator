@@ -1,14 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LocalStorageService } from '../app/servis/local-storage.service';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { MainLink } from '../app/interfaces/MainLink';
-import { Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../app/servis/theme.service';
 import { AsyncPipe } from '@angular/common';
-import {SelectButtonModule}from 'primeng/selectbutton';
-import { usePreset } from '@primeuix/themes'
+import { SelectButtonModule } from 'primeng/selectbutton';
+import { usePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import Lara from '@primeuix/themes/lara';
 import Nora from '@primeuix/themes/nora';
@@ -18,43 +18,51 @@ import { AuthService } from '../app/auth/auth.service';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [NgClass,ToggleSwitchModule, SelectButtonModule, FormsModule, ButtonModule, RouterLink, RouterLinkActive, AsyncPipe],
+  imports: [
+    NgClass,
+    ToggleSwitchModule,
+    SelectButtonModule,
+    FormsModule,
+    ButtonModule,
+    RouterLink,
+    RouterLinkActive,
+    AsyncPipe,
+  ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent {
-  
+export class HeaderComponent implements OnDestroy {
   LocalStorageService: LocalStorageService = inject(LocalStorageService);
   themeService: ThemeService = inject(ThemeService);
   authService: AuthService = inject(AuthService);
   router: Router = inject(Router);
-  
+
   valueTimeDate!: string;
-  timeUpdate!: any;
+  timeUpdate!: number;
   writtenText!: string;
   companyName: string = 'румтибет';
   isLoading: boolean = false;
   changingValue: boolean = true;
   numberClicks: number = 0;
   selectedTheme: string = 'Aura';
-  
-  mainLink: MainLink [] = [
+
+  mainLink: MainLink[] = [
     {
-      name:'Главная',
-      link: '/'
+      name: 'Главная',
+      link: '/',
     },
     {
-      name:'Пользователи',
-      link: '/users'
-    }
+      name: 'Пользователи',
+      link: '/users',
+    },
   ];
 
   themeOptions = [
-    {label: 'Aura', value: 'Aura'},
-    {label: 'Lara', value: 'Lara'},
-    {label: 'Nora', value: 'Nora'},
+    { label: 'Aura', value: 'Aura' },
+    { label: 'Lara', value: 'Lara' },
+    { label: 'Nora', value: 'Nora' },
   ];
-  
+
   constructor() {
     this.saveVisitcount();
     this.timeOutput();
@@ -64,43 +72,43 @@ export class HeaderComponent {
     }, 2000);
 
     const savedTheme = this.LocalStorageService.get<string>('app-theme');
-    if(savedTheme){
+    if (savedTheme) {
       this.selectedTheme = savedTheme;
       this.onThemeChange(savedTheme);
     }
   }
 
   ngOnDestroy(): void {
-  if (this.timeUpdate) {
-    clearInterval(this.timeUpdate); 
+    if (this.timeUpdate) {
+      clearInterval(this.timeUpdate);
+    }
   }
-}
 
   subtraction() {
-    if(this.numberClicks > 0) {
+    if (this.numberClicks > 0) {
       this.numberClicks -= 1;
     }
   }
-  
+
   addition() {
     this.numberClicks += 1;
   }
-  
+
   switchingTasks() {
-    this.changingValue = !this.changingValue; 
+    this.changingValue = !this.changingValue;
   }
-  
+
   private saveVisitcount(): void {
     const savedCount = this.LocalStorageService.get<number>('visitCount') ?? 0;
     const newCount = savedCount + 1;
     this.LocalStorageService.set('visitCount', newCount);
   }
 
-  private timeOutput():void {
+  private timeOutput(): void {
     this.valueTimeDate = new Date().toLocaleString('ru-RU');
-    this.timeUpdate  = setInterval (() => {
+    this.timeUpdate = setInterval(() => {
       this.valueTimeDate = new Date().toLocaleString('ru-RU');
-    },1000)
+    }, 1000);
   }
 
   onThemeToggle(isDark: boolean) {
@@ -110,12 +118,12 @@ export class HeaderComponent {
   onThemeChange(themeName: string) {
     this.selectedTheme = themeName;
     let preset;
-    if(themeName === 'Nora') {
+    if (themeName === 'Nora') {
       preset = Nora;
-    } else if( themeName === 'Lara') {
+    } else if (themeName === 'Lara') {
       preset = Lara;
     } else {
-      preset = Aura
+      preset = Aura;
     }
     usePreset(preset);
     this.LocalStorageService.set('app-theme', themeName);

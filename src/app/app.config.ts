@@ -1,9 +1,15 @@
-import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import Aura from '@primeng/themes/aura'
+import Aura from '@primeng/themes/aura';
 import { loadingInterceptor } from './loading.interceptor';
 import { errorInterceptor } from './error.interceptor';
 import { authInterceptor } from './auth/auth.interceptor';
@@ -22,21 +28,21 @@ export const appConfig: ApplicationConfig = {
       theme: {
         preset: Aura,
         options: {
-          darkModeSelector: '.p-dark', 
-        }
-      }
+          darkModeSelector: '.p-dark',
+        },
+      },
     }),
     provideAppInitializer(() => {
       const authService = inject(AuthService);
       if (authService.getAccessToken()) {
         return authService.getMe().pipe(
           catchError(() => {
-            authService.logout(); 
-            return of (null);
-          })
+            authService.logout();
+            return of(null);
+          }),
         );
       }
       return of(null);
-    })
+    }),
   ],
 };
