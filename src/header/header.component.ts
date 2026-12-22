@@ -121,12 +121,12 @@ export class HeaderComponent implements OnDestroy {
   }
 
   onThemeToggle(isDark: boolean) {
-    if(~this.appConfig.enableTheming) return;
+    if(!this.appConfig.enableTheming) return;
     this.themeService.setTheme(isDark ? 'dark' : 'light');
   }
 
   onThemeChange(themeName: string) {
-    if(~this.appConfig.enableTheming) return;
+    if(!this.appConfig.enableTheming) return;
     this.selectedTheme = themeName;
     let preset;
     if (themeName === 'Nora') {

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { User } from '../interfaces/User';
+import { IUser } from '../interfaces/User';
 import { UpperCasePipe } from '@angular/common';
 import { PhoneFormatPipe } from '../phone-format.pipe';
 import { BoldHoverDirective } from '../bold-hover.directive';
@@ -12,7 +12,7 @@ import { AnimatedGradientDirective } from '../animated-gradient.directive';
   styleUrl: './user-card.component.scss',
 })
 export class UserCardComponent {
-  @Input({ required: true }) user!: User;
+  @Input({ required: true }) user!: IUser;
   @Output() delete = new EventEmitter<number>();
 
   onDelete(): void {

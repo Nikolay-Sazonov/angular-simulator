@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { User } from '../interfaces/User';
+import { IUser } from '../interfaces/User';
 import { UserApiService } from './user-api.service';
 import { LoaderService } from './loader.service';
 import { MessageManagementService } from './message-management.service';
@@ -16,16 +16,16 @@ export class UserService {
   messageManagementService: MessageManagementService = inject(MessageManagementService);
   localStorageService: LocalStorageService = inject(LocalStorageService);
 
-  private usersSubject$ = new BehaviorSubject<User[]>([]);
-  users$: Observable<User[]> = this.usersSubject$.asObservable();
+  private usersSubject$ = new BehaviorSubject<IUser[]>([]);
+  users$: Observable<IUser[]> = this.usersSubject$.asObservable();
 
-  setUsers(users: User[]): void {
+  setUsers(users: IUser[]): void {
     this.usersSubject$.next(users);
     this.localStorageService.set('users', users);
   }
 
-  loadUsers(): Observable<User[]> {
-    const cached = this.localStorageService.get<User[]>('users');
+  loadUsers(): Observable<IUser[]> {
+    const cached = this.localStorageService.get<IUser[]>('users');
     if (cached && cached.length > 0) {
       this.setUsers(cached);
       return of(cached);
@@ -37,7 +37,7 @@ export class UserService {
         if (error.status < 500 && error.status !== 0) {
           this.messageManagementService.addMessage(
             'Ошибка загрузки пользователей',
-            MessageType.Error,
+            MessageType.ERROR,
           );
         }
         return of([]);
@@ -53,7 +53,7 @@ export class UserService {
     this.setUsers(updatedUsers);
   }
 
-  addUser(user: User): void {
+  addUser(user: IUser): void {
     const currentUsers = this.usersSubject$.getValue();
     const updatedUsers = [user, ...currentUsers];
     this.setUsers(updatedUsers);

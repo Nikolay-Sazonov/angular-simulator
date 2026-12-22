@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { User } from '../interfaces/User';
+import { IUser } from '../interfaces/User';
 
 @Component({
   selector: 'app-user-create',
@@ -9,7 +9,7 @@ import { User } from '../interfaces/User';
   styleUrl: './user-create.component.scss',
 })
 export class UserCreateComponent {
-  @Output() created = new EventEmitter<User>();
+  @Output() created = new EventEmitter<IUser>();
 
   form = new FormGroup({
     name: new FormControl<string>('', [
@@ -58,7 +58,7 @@ export class UserCreateComponent {
     if (this.form.invalid) return;
     const formValue = this.form.value;
 
-    const newUser: User = {
+    const newUser: IUser = {
       id: Date.now(),
       name: formValue.name || 'Неизвестно',
       username: formValue.username || 'Неизвестно',

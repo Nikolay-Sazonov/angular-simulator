@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Message } from '../interfaces/MessageCard';
+import { IMessage } from '../interfaces/MessageCard';
 import { MessageType } from '../../enums/MessagesType';
 import { BehaviorSubject, Observable } from 'rxjs';
 
@@ -7,12 +7,12 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class MessageManagementService {
-  private messagesSubject$ = new BehaviorSubject<Message[]>([]);
-  messages$: Observable<Message[]> = this.messagesSubject$.asObservable();
+  private messagesSubject$ = new BehaviorSubject<IMessage[]>([]);
+  messages$: Observable<IMessage[]> = this.messagesSubject$.asObservable();
 
   addMessage(text: string, type: MessageType): void {
     const id = Date.now();
-    const newMessage: Message = {
+    const newMessage: IMessage = {
       id: id,
       text: text,
       type: type,
@@ -35,18 +35,18 @@ export class MessageManagementService {
   }
 
   tourProgramBtnClick() {
-    this.addMessage('Программа недоступна', MessageType.Warn);
+    this.addMessage('Программа недоступна', MessageType.WARN);
   }
 
   outCostBtnClick() {
-    this.addMessage('Стоимость отправлена на почту', MessageType.Info);
+    this.addMessage('Стоимость отправлена на почту', MessageType.INFO);
   }
 
   destinationRatingBtnClick() {
-    this.addMessage('Направления получены', MessageType.Success);
+    this.addMessage('Направления получены', MessageType.SUCCEESS);
   }
 
   materialsBtnClick() {
-    this.addMessage('Материалы недоступны', MessageType.Error);
+    this.addMessage('Материалы недоступны', MessageType.ERROR);
   }
 }
