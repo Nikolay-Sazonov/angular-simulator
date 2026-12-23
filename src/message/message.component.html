@@ -1,11 +1,13 @@
-<div class="messages-container">
-  @for (message of messageManagementService.messages$ | async; track message.id) {
-    <ng-container
-      [ngTemplateOutlet]="messageTemplate"
-      [ngTemplateOutletContext]="{ $implicit: message }"
-    ></ng-container>
-  }
-</div>
+@if (appConfig.enableNotifications) {
+  <div class="messages-container">
+    @for (message of messageManagementService.messages$ | async; track message.id) {
+      <ng-container
+        [ngTemplateOutlet]="messageTemplate"
+        [ngTemplateOutletContext]="{ $implicit: message }"
+      ></ng-container>
+    }
+  </div>
+}
 
 <ng-template #messageTemplate let-msg>
   <div class="message-template-wrapper flex">

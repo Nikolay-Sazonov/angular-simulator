@@ -14,7 +14,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
           error.status === 0
             ? 'Нет соединения с сервером. Проверьте интернет.'
             : `Ошибка сервера (${error.status}). Попробуйте позже.`;
-        messageService.addMessage(errorMessage, MessageType.Error);
+        messageService.addMessage(errorMessage, MessageType.ERROR);
       }
       return throwError(() => error);
     }),

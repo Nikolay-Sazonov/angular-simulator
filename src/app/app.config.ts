@@ -16,6 +16,9 @@ import { authInterceptor } from './auth/auth.interceptor';
 import { AuthService } from './auth/auth.service';
 import { catchError, of } from 'rxjs';
 import { MessageService } from 'primeng/api';
+import { DATE_FORMAT } from './tokens/date-format.token';
+import { APP_CONFIG } from './tokens/app-config.token';
+import { IAppConfig } from './interfaces/app-config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -44,5 +47,15 @@ export const appConfig: ApplicationConfig = {
       }
       return of(null);
     }),
+    {provide: DATE_FORMAT, useValue: 'dd.MM.yyyy HH:mm'},
+    {provide: APP_CONFIG,
+      useValue: {
+        companyName: 'румтибет',
+        enableLogs: true,
+        enableNotifications: true,
+        enableTheming: true,
+        sessionTimeout: 3600,
+      } as IAppConfig,
+    },
   ],
 };

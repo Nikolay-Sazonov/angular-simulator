@@ -1,19 +1,22 @@
 import { Component, inject, OnDestroy } from '@angular/core';
-import { NgClass } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LocalStorageService } from '../app/servis/local-storage.service';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { MainLink } from '../app/interfaces/MainLink';
+import { IMainLink } from '../app/interfaces/MainLink';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../app/servis/theme.service';
 import { AsyncPipe } from '@angular/common';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { usePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
-import Lara from '@primeuix/themes/lara';
+import Lara from '@primeuix/themes/lara';``
 import Nora from '@primeuix/themes/nora';
 import { ButtonModule } from 'primeng/button';
 import { AuthService } from '../app/auth/auth.service';
+import { DATE_FORMAT } from '../app/tokens/date-format.token';
+import { IAppConfig } from '../app/interfaces/app-config';
+import { APP_CONFIG } from '../app/tokens/app-config.token';
 
 @Component({
   selector: 'app-header',
@@ -27,6 +30,7 @@ import { AuthService } from '../app/auth/auth.service';
     RouterLink,
     RouterLinkActive,
     AsyncPipe,
+    DatePipe
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
@@ -36,17 +40,19 @@ export class HeaderComponent implements OnDestroy {
   themeService: ThemeService = inject(ThemeService);
   authService: AuthService = inject(AuthService);
   router: Router = inject(Router);
+  dateFormat: string = inject(DATE_FORMAT);
+  appConfig: IAppConfig = inject(APP_CONFIG);
 
-  valueTimeDate!: string;
+  valueTimeDate!: Date;
+  lastLogin: Date | null = null;
   timeUpdate!: number;
   writtenText!: string;
-  companyName: string = 'румтибет';
   isLoading: boolean = false;
   changingValue: boolean = true;
   numberClicks: number = 0;
   selectedTheme: string = 'Aura';
 
-  mainLink: MainLink[] = [
+  mainLink: IMainLink[] = [
     {
       name: 'Главная',
       link: '/',
@@ -66,15 +72,18 @@ export class HeaderComponent implements OnDestroy {
   constructor() {
     this.saveVisitcount();
     this.timeOutput();
+    this.lastLogin = this.authService.getLastLogin();
 
-    setTimeout(() => {
-      this.isLoading = false;
-    }, 2000);
-
-    const savedTheme = this.LocalStorageService.get<string>('app-theme');
-    if (savedTheme) {
-      this.selectedTheme = savedTheme;
-      this.onThemeChange(savedTheme);
+    if (this.appConfig.enableTheming){
+      const savedTheme = this.LocalStorageService.get<string>('app-theme');
+      if (savedTheme) {
+        this.selectedTheme = savedTheme;
+        this.onThemeChange(savedTheme);
+      }
+    } else {
+      this.selectedTheme = 'Aura';
+      this.onThemeChange('Aura');
+      this.themeService.setTheme('light');
     }
   }
 
@@ -105,17 +114,19 @@ export class HeaderComponent implements OnDestroy {
   }
 
   private timeOutput(): void {
-    this.valueTimeDate = new Date().toLocaleString('ru-RU');
+    this.valueTimeDate = new Date();
     this.timeUpdate = setInterval(() => {
-      this.valueTimeDate = new Date().toLocaleString('ru-RU');
+      this.valueTimeDate = new Date();
     }, 1000);
   }
 
   onThemeToggle(isDark: boolean) {
+    if(!this.appConfig.enableTheming) return;
     this.themeService.setTheme(isDark ? 'dark' : 'light');
   }
 
   onThemeChange(themeName: string) {
+    if(!this.appConfig.enableTheming) return;
     this.selectedTheme = themeName;
     let preset;
     if (themeName === 'Nora') {
