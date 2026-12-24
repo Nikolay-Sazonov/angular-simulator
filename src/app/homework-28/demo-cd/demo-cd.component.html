@@ -1,0 +1,17 @@
+<p>Count: {{ count }}</p>
+@if (apiData) {
+  <p>API User: {{ apiData.name }}</p>
+}
+
+<button (click)="scenarioOne()">1. Click</button>
+<button (click)="scenarioTwo()">2. setTimeout</button>
+<button (click)="scenarioThree()">3. Promise</button>
+<button (click)="scenarioFour()">4. HttpClient</button>
+<button (click)="scenarioFive()">5. setInterval</button>
+<button (click)="scenarioSix()">6. All together</button>
+<!-- 1.Интерфейс обновляется автоматически
+     2.Выполнится один раз
+     3.ChangeDetectorRef нам не понадобится
+     4.каждый из трех тригеров независимо завершает задачу и вызывает tick()
+     
+     -->
