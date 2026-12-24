@@ -1,0 +1,42 @@
+<p>Count: {{ count }}</p>
+
+<h3>Часть 1 и 2</h3>
+<button (click)="markForCheckScenario()">markForCheck</button>
+<button (click)="detectChangesScenario()">detectChanges</button>
+
+<h3>Часть 3 и 4</h3>
+<button (click)="detachComponent()">detach</button>
+<button (click)="reattachComponent()">reattach</button>
+
+<h3>Изменение count</h3>
+<button (click)="changeByClick()">click</button>
+<button (click)="changeByTimeout()">setTimeout</button>
+<button (click)="changeByInterval()">setInterval</button>
+<button (click)="changeByPromise()">Promise</button>
+
+<!-- 
+Часть 1.
+1-Ангуляр не запустит проверку мгновенно, он добавил компонент в очередь и проверит в следующий запрос
+2-нет, будет ждать своеё очереди 
+3-Послее завершения текущего события
+4-потому что стратегия onPush маскирует компонент
+
+Часть 2.
+1-detectChanges() Запускает проверку немедленно.
+2-да, прямо в момент вызова.
+3-Только сам компонент и его дочерние.
+4-А)когда нежно обовить шаблон немедленно
+  Б)в компоненте OnPush где нужно точечно обновить поддерево
+  В)при интеграции с внешними библиотеками
+
+Часть 3.
+1-Нет. Компонент полностью исключен из дерева проверок
+2-Нет, для этого компонента ngDoCheck() больше не вызывается, пока он отключён
+3-detach() отвязывает view компонента от ChangeDetectorRef/дерева проверок.
+4-Все способы не работают, проверка компонента отключена на уровне дерева
+
+Часть 4.
+1-Компонент снова подключён к дереву Change Detection
+2-Сразу после вызова
+3-Если после reattach() сразу нужно отобразить актуальные данные, еслиreattach() вызван внетри  то ангуляр запустит проверку после события
+-->
